@@ -849,10 +849,6 @@ MEDIA QUERIES
     order: 0;
   }
 
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -879,10 +875,7 @@ MEDIA QUERIES
     padding: 4px 8px;
     font-size: 10px;
   }
- 
-  .playbook-grid {
-    grid-template-columns: 1fr;
-  }
+  
 }
 
 @media (max-width: 545px) {
