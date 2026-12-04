@@ -19,6 +19,23 @@
   box-sizing: border-box;
 }
 
+
+@font-face {
+  font-display: swap; 
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../fonts/inter-v20-latin-regular.woff2') format('woff2'); 
+}
+
+@font-face {
+  font-display: swap; 
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  src: url('../fonts/inter-v20-latin-700.woff2') format('woff2'); 
+}
+
 body {
   margin: 0;
   font-family:
@@ -423,7 +440,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
@@ -832,10 +849,6 @@ MEDIA QUERIES
     order: 0;
   }
 
-  .playbook-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -862,10 +875,7 @@ MEDIA QUERIES
     padding: 4px 8px;
     font-size: 10px;
   }
- 
-  .playbook-grid {
-    grid-template-columns: 1fr;
-  }
+  
 }
 
 @media (max-width: 545px) {
