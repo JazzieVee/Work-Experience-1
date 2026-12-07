@@ -10,6 +10,17 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
+  const contact_fax = typeof req.body.contact_fax === 'string' ? req.body.contact_fax.trim() : '';
+  if (contact_fax !== '') {
+    return res.status(200).json({ ok: true });
+  }
+
+  const loadedAt = Number(req.body.form_loaded_at);
+  const elapsedMs = Date.now() - loadedAt;
+  if (!loadedAt || Number.isNaN(loadedAt) || elapsedMs < 3000) {
+    return res.status(200).json({ ok: true });
+  }
+
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
